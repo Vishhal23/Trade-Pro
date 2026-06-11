@@ -1,0 +1,675 @@
+/* ===========================================
+   Trade Pro - Global Design System
+   =========================================== */
+
+/* ---- Google Font Import ---- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* ---- CSS Custom Properties (Design Tokens) ---- */
+:root {
+  /* Primary Colors - Neon Green */
+  --primary: #00e676;
+  --primary-light: #69f0ae;
+  --primary-dark: #00c853;
+  --primary-glow: rgba(0, 230, 118, 0.3);
+
+  /* Accent Colors */
+  --accent: #00bfa5;
+  --accent-light: #64ffda;
+
+  /* Status Colors */
+  --success: #00e676;
+  --success-light: #69f0ae;
+  --success-bg: rgba(0, 230, 118, 0.1);
+  --danger: #ff1744;
+  --danger-light: #ff5252;
+  --danger-bg: rgba(255, 23, 68, 0.1);
+  --warning: #ffab00;
+  --warning-light: #ffd740;
+  --warning-bg: rgba(255, 171, 0, 0.1);
+
+  /* Dark Theme Colors - Pure Black */
+  --bg-primary: #050505;
+  --bg-secondary: #0a0a0a;
+  --bg-card: #111111;
+  --bg-card-hover: #1a1a1a;
+  --bg-input: #141414;
+  --bg-overlay: rgba(5, 5, 5, 0.9);
+
+  /* Border Colors */
+  --border: rgba(0, 230, 118, 0.12);
+  --border-hover: rgba(0, 230, 118, 0.3);
+  --border-active: rgba(0, 230, 118, 0.55);
+
+  /* Text Colors */
+  --text-primary: #e8e8e8;
+  --text-secondary: #9e9e9e;
+  --text-muted: #616161;
+  --text-accent: #69f0ae;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(14, 14, 14, 0.75);
+  --glass-border: rgba(0, 230, 118, 0.15);
+  --glass-blur: blur(20px);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #00e676, #00bfa5);
+  --gradient-dark: linear-gradient(135deg, #050505, #111111);
+  --gradient-card: linear-gradient(145deg, rgba(17, 17, 17, 0.85), rgba(20, 20, 20, 0.5));
+  --gradient-success: linear-gradient(135deg, #00e676, #00bfa5);
+  --gradient-danger: linear-gradient(135deg, #ff1744, #ff6d00);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 30px var(--primary-glow);
+
+  /* Typography */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ---- Global Reset & Base ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background: url('/dashboard-bg.png') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Animated background mesh gradient */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0, 230, 118, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(0, 191, 165, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(0, 200, 83, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---- Scrollbar Styling ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* ---- Custom Selection ---- */
+::selection {
+  background: var(--primary);
+  color: white;
+}
+
+/* ===========================================
+   Bootstrap Override Theme
+   =========================================== */
+
+/* Override Bootstrap card */
+.card {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-lg) !important;
+  transition: all var(--transition-normal);
+  color: var(--text-primary) !important;
+}
+
+.card:hover {
+  border-color: var(--border-hover) !important;
+  box-shadow: var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+.card-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 1.25rem 1.5rem !important;
+}
+
+.card-body {
+  padding: 1.5rem !important;
+}
+
+/* Override Bootstrap buttons */
+.btn {
+  border-radius: var(--radius-sm) !important;
+  font-weight: 600 !important;
+  padding: 0.5rem 1.25rem !important;
+  transition: all var(--transition-normal) !important;
+  font-family: var(--font-primary) !important;
+  letter-spacing: 0.02em;
+  border: none !important;
+}
+
+.btn-primary {
+  background: var(--gradient-primary) !important;
+  box-shadow: 0 4px 15px var(--primary-glow) !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px var(--primary-glow) !important;
+}
+
+.btn-success {
+  background: var(--gradient-success) !important;
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3) !important;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(16, 185, 129, 0.4) !important;
+}
+
+.btn-danger {
+  background: var(--gradient-danger) !important;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3) !important;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(239, 68, 68, 0.4) !important;
+}
+
+.btn-outline-primary {
+  border: 1px solid var(--primary) !important;
+  color: var(--primary-light) !important;
+  background: transparent !important;
+}
+
+.btn-outline-primary:hover {
+  background: var(--primary) !important;
+  color: white !important;
+}
+
+.btn-outline-light {
+  border: 1px solid var(--border) !important;
+  color: var(--text-secondary) !important;
+  background: transparent !important;
+}
+
+.btn-outline-light:hover {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-hover) !important;
+}
+
+/* Override Bootstrap forms */
+.form-control,
+.form-select {
+  background: var(--bg-input) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.625rem 1rem !important;
+  font-family: var(--font-primary) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-glow) !important;
+  outline: none !important;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.form-label {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  font-size: 0.875rem !important;
+  margin-bottom: 0.375rem !important;
+}
+
+/* Override Bootstrap table */
+.table {
+  color: var(--text-primary) !important;
+  --bs-table-bg: transparent !important;
+  --bs-table-striped-bg: rgba(0, 230, 118, 0.04) !important;
+  --bs-table-hover-bg: rgba(0, 230, 118, 0.07) !important;
+  --bs-table-border-color: var(--border) !important;
+}
+
+.table thead th {
+  background: rgba(0, 230, 118, 0.08) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 0.8rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid var(--border) !important;
+  padding: 0.875rem 1rem !important;
+}
+
+.table td {
+  padding: 0.875rem 1rem !important;
+  vertical-align: middle !important;
+}
+
+/* Override Bootstrap navbar */
+.navbar {
+  background: var(--glass-bg) !important;
+  backdrop-filter: var(--glass-blur) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  padding: 0.75rem 0 !important;
+}
+
+.navbar-brand {
+  font-weight: 800 !important;
+  font-size: 1.5rem !important;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-link {
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--radius-sm) !important;
+  transition: all var(--transition-fast) !important;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary) !important;
+  background: rgba(0, 230, 118, 0.1) !important;
+}
+
+/* Override Bootstrap badge */
+.badge {
+  font-weight: 600 !important;
+  padding: 0.35em 0.75em !important;
+  border-radius: var(--radius-sm) !important;
+  font-size: 0.75rem !important;
+}
+
+.badge.bg-success {
+  background: var(--success-bg) !important;
+  color: var(--success-light) !important;
+}
+
+.badge.bg-danger {
+  background: var(--danger-bg) !important;
+  color: var(--danger-light) !important;
+}
+
+.badge.bg-warning {
+  background: var(--warning-bg) !important;
+  color: var(--warning-light) !important;
+}
+
+.badge.bg-primary {
+  background: rgba(0, 230, 118, 0.12) !important;
+  color: var(--primary-light) !important;
+}
+
+/* Override Bootstrap Modal */
+.modal-content {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius-lg) !important;
+  color: var(--text-primary) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border) !important;
+}
+
+.btn-close {
+  filter: invert(1) !important;
+}
+
+/* Override Bootstrap Alert */
+.alert {
+  border-radius: var(--radius-md) !important;
+  border: none !important;
+}
+
+/* ===========================================
+   Utility Classes
+   =========================================== */
+
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-profit {
+  color: var(--success) !important;
+}
+
+.text-loss {
+  color: var(--danger) !important;
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px var(--primary-glow),
+    inset 0 0 15px rgba(0, 230, 118, 0.05);
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---- Loading Spinner ---- */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 1rem;
+}
+
+.spinner-glow {
+  width: 48px;
+  height: 48px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Fade-in Animation ---- */
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Pulse Animation ---- */
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ===========================================
+   Page-Specific Styles
+   =========================================== */
+
+/* Auth Pages */
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(0, 230, 118, 0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 80%, rgba(0, 191, 165, 0.06) 0%, transparent 40%),
+    var(--bg-primary);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-logo {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.auth-logo h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem;
+}
+
+.auth-logo p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Dashboard */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--gradient-card);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--gradient-primary);
+  border-radius: 4px 0 0 4px;
+}
+
+.stat-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glow);
+}
+
+.stat-card .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.stat-card .stat-label {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* Stock Table Row */
+.stock-row {
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.stock-row:hover {
+  background: rgba(0, 230, 118, 0.07) !important;
+}
+
+.stock-symbol {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--primary-light);
+  font-size: 0.95rem;
+}
+
+.stock-price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.stock-change {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+}
+
+.stock-change.positive {
+  color: var(--success);
+  background: var(--success-bg);
+}
+
+.stock-change.negative {
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+/* Portfolio Allocation */
+.allocation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.allocation-item:last-child {
+  border-bottom: none;
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Page layout */
+.page-container {
+  padding: 2rem 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    padding: 1.75rem;
+  }
+
+  .stat-value {
+    font-size: 1.4rem;
+  }
+}
